@@ -31,6 +31,13 @@ Metacello new
    load
 ```
 
+# Table of contents
+- [Specification](https://github.com/massimo-nocentini/srfi-41st/wiki/Specification)
+- [Utilities](https://github.com/massimo-nocentini/srfi-41st/wiki/Utilities)
+- [Examples](https://github.com/massimo-nocentini/srfi-41st/wiki/Examples)
+- [References](https://github.com/massimo-nocentini/srfi-41st/wiki/References)
+- [Acknowledgements and Copyright](https://github.com/massimo-nocentini/srfi-41st/wiki/Acknowledgements-and-Copyright)
+
 # Rationale
 Harold Abelson and Gerald Jay Sussman discuss streams at length, giving a strong justification for their use. The streams they provide are represented as a cons pair with a promise to return a stream in its cdr; for instance, a stream with elements the first three counting numbers is represented conceptually as `(cons 1 (delay (cons 2 (delay (cons 3 (delay '()))))))`. Philip Wadler, Walid Taha and David MacQueen describe such streams as odd because, regardless of their length, the parity of the number of constructors `(delay, cons, '())` in the stream is odd.
 
