@@ -14,21 +14,21 @@ This SRFI is currently in **final** status. To see an explanation of each status
 - Post-finalization improvement to stream-constant: [2015/11/2](http://srfi-email.schemers.org/srfi-41/dates/2015/10)
 - Draft: 2007/10/21 - 2007/12/22
 
-# Status of this port
-The port is quite complete with respect to the fundamental operators and comprises almost all examples shown in the original document. On one hand, for the history have a look at Git logs from the usual Github repo view; on the other hand, a roadmap with further and desired features follows:
-- comment and describe *formal power series*;
-- reproduce the nice research did by prof. [Ralf Hinze](https://www.cs.ox.ac.uk/ralf.hinze/) on co-recursion;
-- implement the theoretical approach of prof. [Jan Rutten](https://homepages.cwi.nl/~janr/).
-
 # Abstract
 Streams, sometimes called lazy lists, are a sequential data structure containing elements computed only on demand. A stream is either null or is a pair with a stream in its cdr. Since elements of a stream are computed only when accessed, streams can be infinite. Once computed, the value of a stream element is cached in case it is needed again.
 
 Streams without memoization were first described by Peter Landin in 1965. Memoization became accepted as an essential feature of streams about a decade later. Today, streams are the signature data type of functional programming languages such as Haskell.
 
 This Scheme Request for Implementation describes two libraries for operating on streams: a canonical set of stream primitives and a set of procedures and syntax derived from those primitives that permits convenient expression of stream operations. They rely on facilities provided by R6RS, including libraries, records, and error reporting. To load both stream libraries, say:
-
 ```scheme
 (import (streams))
+```
+*in Smalltalk evaluate*
+```smalltalk
+Metacello new
+   repository: 'github://massimo-nocentini/srfi-41st';
+   baseline: 'Srfi41';
+   load
 ```
 
 # Rationale
@@ -46,7 +46,7 @@ There is an obvious space/time trade-off between lists and streams; lists take m
 
 # About this Smalltalk implementation
 
-Our effort to port the [original SRFI-4 implementation](https://srfi.schemers.org/srfi-41/srfi-41.html) ([on Github also](https://github.com/scheme-requests-for-implementation/srfi-41)) to Smalltalk born from the sake of understanding and of personal edification of the porter, Massimo Nocentini; moreover, we think that a solid library on lazy enumeration of
+Our effort to port the [original SRFI-4 implementation](https://srfi.schemers.org/srfi-41/srfi-41.html) ([on Github also](https://github.com/scheme-requests-for-implementation/srfi-41)) to Smalltalk born from the sake of understanding and of personal edification of the porter, [Massimo Nocentini](https://massimo-nocentini.github.io/); moreover, we think that a solid library on lazy enumeration of
 possibly infinite sequences of objects can help the Smalltalk community.
 
 We take inspiration from the original implementation to express concepts using a pure object-oriented methodology, taking advantage of a lively environment to code the translation, at least we try to work according to this desire. Eventually we would like to be able to reproduce all examples and to add some more, taking into account recent research on subjects such as *co-recursion*, *(weighted) enumerations*, *formal power series* and *combinatorics*.
@@ -54,3 +54,10 @@ We take inspiration from the original implementation to express concepts using a
 We rely on the document written by **Philip L. Bewig** reporting it entirely in order to give to the reader the possibility of cross-check the original implementation with our own (this requires the reader should be familiar with the *Scheme* language); in parallel, we add paragraphs, chunks of code and examples that describe and show our implementation in order to have everything in a whole document. 
 
 *Our additions will be written in italics* in order to easily distinguish our own work and we take the original document apart using wiki pages while keeping the document untouched with respect to the content.
+
+# Status of this port
+The port is quite complete with respect to the fundamental operators and comprises almost all examples shown in the original document. On one hand, for the history have a look at Git logs from the usual Github repo view; on the other hand, a roadmap with further and desired features follows:
+- comment and describe *formal power series*;
+- reproduce the nice research did by prof. [Ralf Hinze](https://www.cs.ox.ac.uk/ralf.hinze/) on co-recursion;
+- implement the theoretical approach of prof. [Jan Rutten](https://homepages.cwi.nl/~janr/);
+- integrate examples from [SICP](https://mitpress.mit.edu/sites/default/files/sicp/full-text/book/book-Z-H-24.html#%_sec_3.5).
